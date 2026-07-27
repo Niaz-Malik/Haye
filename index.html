@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Zarafsha ❤️</title>
+    <!-- Canvas Confetti Library for Celebration Effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe6e9 0%, #fbc2eb 100%);
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(230, 57, 70, 0.15);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .avatar {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        h1 {
+            color: #d90429;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            color: #4a5568;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            min-height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 0.8rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+            z-index: 2;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.6);
+        }
+
+        .btn-no {
+            background: #e2e8f0;
+            color: #64748b;
+            position: absolute;
+            transition: all 0.15s ease-out;
+            z-index: 10;
+        }
+
+        .success-screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .success-screen.active {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <!-- Main Proposal Screen -->
+        <div id="proposalScreen">
+            <div class="avatar" id="emojiAvatar">💖</div>
+            <h1>Hey Zarafsha! ✨</h1>
+            <p id="questionText">Will you make my day special and say YES? 🌹</p>
+            
+            <div class="btn-group" id="btnContainer">
+                <button class="btn-yes" id="yesBtn" onclick="handleYes()">Yes! 💕</button>
+                <button class="btn-no" id="noBtn">No 😜</button>
+            </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="success-screen" id="successScreen">
+            <div class="avatar">🥰</div>
+            <h1>Yay! I knew it! 🎉</h1>
+            <p>Zarafsha, you just made me the happiest person! ❤️✨</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainCard = document.getElementById('mainCard');
+        const questionText = document.getElementById('questionText');
+        const emojiAvatar = document.getElementById('emojiAvatar');
+
+        const noTexts = [
+            "Really? 🥺",
+            "Are you sure? 🤨",
+            "Think again! 💭",
+            "Nice try! 😉",
+            "Click YES instead! ✨",
+            "No option unavailable! 🚫"
+        ];
+
+        let noCount = 0;
+
+        // Function to move the "No" button smoothly inside the card boundary
+        function moveNoButton() {
+            const cardRect = mainCard.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calculate safe bounds within the card container
+            const maxX = cardRect.width - btnRect.width - 30;
+            const maxY = cardRect.height - btnRect.height - 30;
+
+            const randomX = Math.max(15, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(15, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+
+            // Dynamic text updates on dodge
+            questionText.innerText = noTexts[noCount % noTexts.length];
+            emojiAvatar.innerText = "👀";
+            noCount++;
+
+            // Gradually scale up the YES button to encourage clicking
+            const currentScale = 1 + (noCount * 0.08);
+            yesBtn.style.transform = `scale(${Math.min(currentScale, 1.4)})`;
+        }
+
+        // Runaway trigger for desktop and mobile touch
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Trigger action when YES is clicked
+        function handleYes() {
+            document.getElementById('proposalScreen').style.display = 'none';
+            const successScreen = document.getElementById('successScreen');
+            successScreen.classList.add('active');
+
+            // Trigger Confetti effect
+            confetti({
+                particleCount: 120,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+</html>
