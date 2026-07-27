@@ -1,17 +1,21 @@
+
+</html>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For Zarafsha ❤️</title>
-    <!-- Canvas Confetti Library for Celebration Effect -->
+    <!-- Canvas Confetti Engine -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', system-ui, -apple-system, sans-serif;
         }
 
         body {
@@ -19,52 +23,107 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #ffe6e9 0%, #fbc2eb 100%);
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+            font-family: 'Poppins', sans-serif;
             overflow: hidden;
+            position: relative;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(10px);
-            padding: 2.5rem 2rem;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(230, 57, 70, 0.15);
-            text-align: center;
-            max-width: 420px;
-            width: 90%;
-            position: relative;
-            border: 1px solid rgba(255, 255, 255, 0.6);
+        /* Animated Floating Background Hearts */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.5rem;
+            animation: floatUp 8s infinite linear;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Music Toggle Button */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #ff4d6d;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
             transition: all 0.3s ease;
         }
 
-        .avatar {
-            width: 130px;
-            height: 130px;
-            margin: 0 auto 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4.5rem;
-            animation: pulse 2s infinite ease-in-out;
+        .music-btn:hover {
+            transform: scale(1.05);
+            background: white;
         }
 
-        @keyframes pulse {
+        /* Glassmorphism Main Card */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 3rem 2rem;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            max-width: 440px;
+            width: 90%;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .avatar {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite ease-in-out;
+        }
+
+        @keyframes heartbeat {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
         }
 
         h1 {
-            color: #d90429;
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 0.8rem;
+            color: #ff0054;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
         }
 
         p {
             color: #4a5568;
-            font-size: 1.05rem;
-            line-height: 1.5;
+            font-size: 1.1rem;
+            line-height: 1.6;
             margin-bottom: 2rem;
+            min-height: 55px;
         }
 
         .btn-group {
@@ -72,72 +131,101 @@
             justify-content: center;
             align-items: center;
             gap: 1.5rem;
-            min-height: 60px;
+            min-height: 70px;
             position: relative;
         }
 
-        button {
-            padding: 0.8rem 2.2rem;
+        button.action-btn {
+            padding: 0.9rem 2.4rem;
             font-size: 1.1rem;
             font-weight: 600;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         .btn-yes {
             background: linear-gradient(45deg, #ff4d6d, #ff758f);
             color: white;
-            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
-            z-index: 2;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+            z-index: 5;
         }
 
         .btn-yes:hover {
             transform: scale(1.1);
-            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.6);
+            box-shadow: 0 12px 30px rgba(255, 77, 109, 0.6);
         }
 
         .btn-no {
             background: #e2e8f0;
             color: #64748b;
             position: absolute;
-            transition: all 0.15s ease-out;
             z-index: 10;
+            white-space: nowrap;
         }
 
+        /* Cursor Heart Particle Style */
+        .cursor-heart {
+            position: fixed;
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 999;
+            animation: fadeOutHeart 1s forwards ease-out;
+        }
+
+        @keyframes fadeOutHeart {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-30px) scale(0.3); }
+        }
+
+        /* Success Screen */
         .success-screen {
             display: none;
             opacity: 0;
-            transition: opacity 0.5s ease;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
         }
 
         .success-screen.active {
             display: block;
             opacity: 1;
+            transform: scale(1);
         }
     </style>
 </head>
 <body>
 
+    <!-- Background Audio (Replace source URL if you have your own mp3) -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-love-112189.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
+        🎵 Play Music
+    </button>
+
+    <!-- Floating Background Hearts -->
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <!-- Main Container -->
     <div class="card" id="mainCard">
-        <!-- Main Proposal Screen -->
         <div id="proposalScreen">
             <div class="avatar" id="emojiAvatar">💖</div>
-            <h1>Hey Zarafsha! ✨</h1>
-            <p id="questionText">Will you make my day special and say YES? 🌹</p>
+            <h1 id="mainTitle">Hey Zarafsha! ✨</h1>
+            <p id="questionText">Can I ask you a quick question? 🥺</p>
             
             <div class="btn-group" id="btnContainer">
-                <button class="btn-yes" id="yesBtn" onclick="handleYes()">Yes! 💕</button>
-                <button class="btn-no" id="noBtn">No 😜</button>
+                <button class="action-btn btn-yes" id="yesBtn" onclick="nextStep()">Yes, sure! 💕</button>
+                <button class="action-btn btn-no" id="noBtn">No 😜</button>
             </div>
         </div>
 
         <!-- Success Screen -->
         <div class="success-screen" id="successScreen">
             <div class="avatar">🥰</div>
-            <h1>Yay! I knew it! 🎉</h1>
-            <p>Zarafsha, you just made me the happiest person! ❤️✨</p>
+            <h1>Yay! I Knew It! 🎉</h1>
+            <p>Zarafsha, you just made me the happiest person in the entire world! ❤️✨<br><b>Forever starts now! 💍</b></p>
         </div>
     </div>
 
@@ -146,25 +234,92 @@
         const yesBtn = document.getElementById('yesBtn');
         const mainCard = document.getElementById('mainCard');
         const questionText = document.getElementById('questionText');
+        const mainTitle = document.getElementById('mainTitle');
         const emojiAvatar = document.getElementById('emojiAvatar');
+        const bgHearts = document.getElementById('bgHearts');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+
+        let step = 0;
+        let noCount = 0;
+
+        // Interactive Steps Flow
+        const stepsData = [
+            {
+                avatar: "✨",
+                title: "Zarafsha... 🌸",
+                question: "Do you believe that some people are meant to meet each other?",
+                yesText: "Yes, I do! ❤️"
+            },
+            {
+                avatar: "💭",
+                title: "One more thing... 💌",
+                question: "Will you stay by my side and share all the sweet moments together?",
+                yesText: "Of course! 💕"
+            },
+            {
+                avatar: "🌹",
+                title: "Dear Zarafsha ❤️",
+                question: "Will you make me the luckiest person and say YES to me?",
+                yesText: "YES! 100 Times Yes! 💖"
+            }
+        ];
 
         const noTexts = [
-            "Really? 🥺",
             "Are you sure? 🤨",
             "Think again! 💭",
+            "Don't do this! 🥺",
             "Nice try! 😉",
+            "Wrong button! 👉",
             "Click YES instead! ✨",
             "No option unavailable! 🚫"
         ];
 
-        let noCount = 0;
+        // Background Hearts Generator
+        function createBgHearts() {
+            const hearts = ['💖', '💕', '🌸', '✨', '❤️'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('bg-heart');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                bgHearts.appendChild(heart);
 
-        // Function to move the "No" button smoothly inside the card boundary
+                setTimeout(() => heart.remove(), 8000);
+            }, 600);
+        }
+        createBgHearts();
+
+        // Mouse Trail Heart Effect
+        document.addEventListener('mousemove', (e) => {
+            if(Math.random() > 0.3) return; // limit density
+            const heart = document.createElement('div');
+            heart.classList.add('cursor-heart');
+            heart.innerText = '💗';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        // Audio Toggle
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicToggle.innerHTML = "⏸️ Pause Music";
+            } else {
+                bgMusic.pause();
+                musicToggle.innerHTML = "🎵 Play Music";
+            }
+        }
+
+        // Move "No" Button Away on Hover/Touch
         function moveNoButton() {
             const cardRect = mainCard.getBoundingClientRect();
             const btnRect = noBtn.getBoundingClientRect();
 
-            // Calculate safe bounds within the card container
             const maxX = cardRect.width - btnRect.width - 30;
             const maxY = cardRect.height - btnRect.height - 30;
 
@@ -175,35 +330,73 @@
             noBtn.style.left = `${randomX}px`;
             noBtn.style.top = `${randomY}px`;
 
-            // Dynamic text updates on dodge
             questionText.innerText = noTexts[noCount % noTexts.length];
-            emojiAvatar.innerText = "👀";
+            emojiAvatar.innerText = "😜";
             noCount++;
 
-            // Gradually scale up the YES button to encourage clicking
-            const currentScale = 1 + (noCount * 0.08);
-            yesBtn.style.transform = `scale(${Math.min(currentScale, 1.4)})`;
+            // Grow "Yes" button progressively
+            const scaleFactor = 1 + (noCount * 0.12);
+            if (scaleFactor < 2.5) {
+                yesBtn.style.transform = `scale(${scaleFactor})`;
+            }
         }
 
-        // Runaway trigger for desktop and mobile touch
         noBtn.addEventListener('mouseenter', moveNoButton);
         noBtn.addEventListener('touchstart', (e) => {
             e.preventDefault();
             moveNoButton();
         });
 
-        // Trigger action when YES is clicked
-        function handleYes() {
-            document.getElementById('proposalScreen').style.display = 'none';
-            const successScreen = document.getElementById('successScreen');
-            successScreen.classList.add('active');
+        // Handle Next Steps in Quiz/Proposal
+        function nextStep() {
+            // Auto play music on first user click if paused
+            if(bgMusic.paused) {
+                bgMusic.play().catch(() => {});
+                musicToggle.innerHTML = "⏸️ Pause Music";
+            }
 
-            // Trigger Confetti effect
-            confetti({
-                particleCount: 120,
-                spread: 70,
-                origin: { y: 0.6 }
-            });
+            if (step < stepsData.length) {
+                const current = stepsData[step];
+                emojiAvatar.innerText = current.avatar;
+                mainTitle.innerText = current.title;
+                questionText.innerText = current.question;
+                yesBtn.innerText = current.yesText;
+
+                // Reset positions
+                noBtn.style.position = 'static';
+                yesBtn.style.transform = 'scale(1)';
+                step++;
+            } else {
+                // Final Success Stage
+                document.getElementById('proposalScreen').style.display = 'none';
+                const successScreen = document.getElementById('successScreen');
+                successScreen.classList.add('active');
+
+                // Heart Confetti Explosion
+                const end = Date.now() + (3 * 1000);
+                const colors = ['#ff4d6d', '#ff758f', '#ffffff'];
+
+                (function frame() {
+                    confetti({
+                        particleCount: 4,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: colors
+                    });
+                    confetti({
+                        particleCount: 4,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: colors
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                })();
+            }
         }
     </script>
 </body>
